@@ -4,10 +4,10 @@
 
 **设计由你主导，AI 查证、实施，并把理由留下来。**
 
-面向 Claude Code、Codex、Antigravity 与 Gemini CLI 的软件交付技能，围绕代码仓库分阶段推进需求。
+面向 Claude Code、Codex 与 Antigravity 的软件交付技能，围绕代码仓库分阶段推进需求。
 
-<img alt="version" src="https://img.shields.io/badge/version-0.14.1-2f9e6b">
-<img alt="hosts" src="https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity%20%7C%20Gemini%20CLI-5f6b7a">
+<img alt="version" src="https://img.shields.io/badge/version-0.14.2-2f9e6b">
+<img alt="hosts" src="https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-5f6b7a">
 <img alt="license" src="https://img.shields.io/badge/license-MIT-5f6b7a">
 
 [为什么](#为什么) · [怎样工作](#怎样工作) · [开始使用](#开始使用) · [设计原则](#设计原则) · [技能](#技能)
@@ -99,15 +99,7 @@ codex plugin add rivo@rivo
 agy plugin install https://github.com/reflux-studio/rivo
 ```
 
-#### Gemini CLI
-
-在终端运行：
-
-```sh
-gemini extensions install https://github.com/reflux-studio/rivo
-```
-
-各宿主分别通过根目录 `plugin.json`（Antigravity）、`gemini-extension.json`（Gemini CLI）、`.claude-plugin/` 与 `hooks/claude-hooks.json`（Claude Code）、`.codex-plugin/`（Codex）加载同一套 `skills/`。安装后开启新会话，说「用 Rivo」并描述需求即可。
+各宿主分别通过 `.antigravity-plugin/` 与根目录 `hooks.json`（Antigravity）、`.claude-plugin/`（Claude Code / ZCode）、`.codex-plugin/`（Codex）加载同一套 `skills/`，并共享 `hooks/` 下的启动脚本。安装后开启新会话，说「用 Rivo」并描述需求即可。
 
 ## 设计原则
 

@@ -6,13 +6,12 @@ type T = typeof site.zh
 const CMD = {
   cc: ['/plugin marketplace add reflux-studio/rivo', '/plugin install rivo@rivo'],
   codex: ['codex plugin marketplace add reflux-studio/rivo', 'codex plugin add rivo@rivo'],
-  agy: ['agy plugin install https://github.com/reflux-studio/rivo'],
-  gemini: ['gemini extensions install https://github.com/reflux-studio/rivo']
+  agy: ['agy plugin install https://github.com/reflux-studio/rivo']
 } as const
 
 type Host = keyof typeof CMD
 
-// 安装步骤（Claude Code / Codex / Antigravity / Gemini CLI 切换）与可复制的开口示例
+// 安装步骤（Claude Code / Codex / Antigravity 切换）与可复制的开口示例
 export default function Start({ t }: { t: T }) {
   const [inst, setInst] = useState<Host>('cc')
   const [copied, setCopied] = useState<string | null>(null)
@@ -27,7 +26,7 @@ export default function Start({ t }: { t: T }) {
     navigator.clipboard?.writeText(text).then(done, done) ?? done()
   }
   const label = (k: string) => (copied === k ? t.copied : t.copy)
-  const steps = inst === 'cc' ? t.cc : inst === 'codex' ? t.cx : inst === 'agy' ? t.agy : t.gemini
+  const steps = inst === 'cc' ? t.cc : inst === 'codex' ? t.cx : t.agy
 
   return (
     <div className="start">
@@ -38,7 +37,6 @@ export default function Start({ t }: { t: T }) {
             <button type="button" aria-pressed={inst === 'cc'} onClick={() => setInst('cc')}>Claude Code</button>
             <button type="button" aria-pressed={inst === 'codex'} onClick={() => setInst('codex')}>Codex</button>
             <button type="button" aria-pressed={inst === 'agy'} onClick={() => setInst('agy')}>Antigravity</button>
-            <button type="button" aria-pressed={inst === 'gemini'} onClick={() => setInst('gemini')}>Gemini CLI</button>
           </div>
         </div>
         {steps.map((x, i) => (

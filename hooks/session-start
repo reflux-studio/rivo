@@ -6,7 +6,36 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-project_dir="${CLAUDE_PROJECT_DIR:-$PWD}"
+is_antigravity=false
+if [ -n "${PLUGIN_ROOT:-}" ] && [ -z "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -z "${ZCODE_PLUGIN_ROOT:-}" ] && [ -z "${CURSOR_PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ]; then
+    is_antigravity=true
+fi
+
+agy_project_dir=""
+if [ "$is_antigravity" = true ] && [ ! -t 0 ]; then
+    stdin_payload="$(cat)"
+    if [ -n "$stdin_payload" ]; then
+        if command -v python3 >/dev/null 2>&1; then
+            agy_project_dir="$(printf '%s' "$stdin_payload" | python3 -c '
+import json, sys
+try:
+    data = json.load(sys.stdin)
+    cwd = data.get("cwd") or ""
+    if not cwd:
+        wps = data.get("workspacePaths") or []
+        if isinstance(wps, list) and wps:
+            cwd = wps[0] or ""
+    sys.stdout.write(cwd)
+except Exception:
+    pass
+' 2>/dev/null || true)"
+        else
+            agy_project_dir="$(printf '%s' "$stdin_payload" | sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+        fi
+    fi
+fi
+
+project_dir="${CLAUDE_PROJECT_DIR:-${ZCODE_PROJECT_DIR:-${agy_project_dir:-$PWD}}}"
 
 if [ -d "${project_dir}/.rivo" ]; then
     using_rivo_content="$(cat "${PLUGIN_ROOT}/skills/using-rivo/SKILL.md")"
@@ -37,11 +66,13 @@ session_context="${using_rivo_escaped}"
 # Claude Code reads BOTH additional_context and hookSpecificOutput without
 # deduplication, so emit only the field the current platform consumes.
 if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
-  printf '{\n  "additional_context": "%s"\n}\n' "$session_context" | cat
-elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ]; then
-  printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context" | cat
+  printf '{\n  "additional_context": "%s"\n}\n' "$session_context"
+elif { [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] || [ -n "${ZCODE_PLUGIN_ROOT:-}" ]; } && [ -z "${COPILOT_CLI:-}" ]; then
+  printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context"
+elif [ "$is_antigravity" = true ]; then
+  printf '{\n  "injectSteps": [\n    {\n      "systemMessage": {\n        "systemMessage": "%s"\n      }\n    }\n  ]\n}\n' "$session_context"
 else
-  printf '{\n  "additionalContext": "%s"\n}\n' "$session_context" | cat
+  printf '{\n  "additionalContext": "%s"\n}\n' "$session_context"
 fi
 
 exit 0

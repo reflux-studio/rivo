@@ -7,7 +7,7 @@ const zh = {
   navPrin: '设计原则',
   navSkills: '技能',
   navStart: '开始使用',
-  kicker: '面向 Claude Code、Codex、Antigravity 与 Gemini CLI 的软件交付技能',
+  kicker: '面向 Claude Code、Codex 与 Antigravity 的软件交付技能',
   h1a: '设计由',
   h1b: '你',
   h1c: '主导，',
@@ -295,12 +295,8 @@ const zh = {
     '开启新会话，说“用 Rivo”并描述需求即可。'
   ],
   agy: [
-    '在终端运行安装命令，Antigravity 会读取根目录 plugin.json 并加载全套技能。',
+    '在终端运行安装命令，Antigravity 会读取 .antigravity-plugin/plugin.json 并加载全套技能。',
     '开启新会话，直接调用技能或说“用 Rivo”并描述需求即可。'
-  ],
-  gemini: [
-    '在终端安装 Gemini CLI 扩展（自动加载 skills/，不启用不兼容的 Hook）。',
-    '开启新会话，按技能名称触发或说“用 Rivo”并描述需求即可。'
   ],
   tagDelivery: '完整交付',
   tagMethod: '方法技能（脱离 Rivo 可单用）',
@@ -318,7 +314,7 @@ const zh = {
   meta: {
     htmlLang: 'zh-CN',
     title: 'Rivo — 设计由你主导',
-    description: '面向 Claude Code、Codex、Antigravity 与 Gemini CLI 的软件交付技能。你主导方向与取舍，AI 查清现状、写清技术方案与测试方案、先自动验证再独立审阅，交付验证报告并把系统机制与回归范围留进项目 Wiki。'
+    description: '面向 Claude Code、Codex 与 Antigravity 的软件交付技能。你主导方向与取舍，AI 查清现状、写清技术方案与测试方案、先自动验证再独立审阅，交付验证报告并把系统机制与回归范围留进项目 Wiki。'
   }
 }
 
@@ -328,7 +324,7 @@ const en: typeof zh = {
   navPrin: 'Principles',
   navSkills: 'Skills',
   navStart: 'Get started',
-  kicker: 'Software delivery skills for Claude Code, Codex, Antigravity & Gemini CLI',
+  kicker: 'Software delivery skills for Claude Code, Codex & Antigravity',
   h1a: '',
   h1b: 'You',
   h1c: ' lead the design.',
@@ -616,12 +612,8 @@ const en: typeof zh = {
     'Start a new chat, say “Use Rivo”, and describe your task.'
   ],
   agy: [
-    'Install from your terminal; Antigravity reads plugin.json at the repo root and loads all skills.',
+    'Install from your terminal; Antigravity reads .antigravity-plugin/plugin.json and loads all skills.',
     'Start a new session, call a skill or say “Use Rivo”, and describe your task.'
-  ],
-  gemini: [
-    'Install the Gemini CLI extension (loads skills/ directly without incompatible hooks).',
-    'Start a new session, invoke skills by name or say “Use Rivo”, and describe your task.'
   ],
   tagDelivery: 'full delivery',
   tagMethod: 'standalone method skill',
@@ -639,7 +631,7 @@ const en: typeof zh = {
   meta: {
     htmlLang: 'en',
     title: 'Rivo — Design stays with you',
-    description: 'Software delivery skills for Claude Code, Codex, Antigravity & Gemini CLI. You set direction and trade-offs; AI drafts peer technical and gray-box test plans, verifies fast-to-slow with isolated critique, delivers test-report.md, and maintains a domain Wiki.'
+    description: 'Software delivery skills for Claude Code, Codex & Antigravity. You set direction and trade-offs; AI drafts peer technical and gray-box test plans, verifies fast-to-slow with isolated critique, delivers test-report.md, and maintains a domain Wiki.'
   }
 }
 

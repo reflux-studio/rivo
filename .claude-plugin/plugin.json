@@ -1,6 +1,6 @@
 {
   "name": "rivo",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "description": "围绕代码仓库的四阶段软件交付技能：讨论取舍、写技术方案和测试方案、按任务实施并验证审阅、验收后维护项目知识库。",
   "author": {
     "name": "Xav1erSue"
@@ -17,7 +17,6 @@
     "debugging"
   ],
   "skills": "./skills/",
-  "hooks": "./hooks/claude-hooks.json",
   "interface": {
     "displayName": "Rivo",
     "shortDescription": "和 AI 讨论取舍，先测后审，留下理由与项目知识库",
