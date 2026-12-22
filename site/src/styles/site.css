@@ -20,9 +20,10 @@ button{font-family:inherit}
 /* nav */
 nav.top{position:sticky;top:0;z-index:60;background:oklch(0.975 0.008 85/.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav.top .in{max-width:1400px;margin:0 auto;height:60px;padding:0 var(--gut);display:flex;align-items:center;gap:20px}
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;flex:none}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.logo .mark{flex:none;display:block}
 .logo b{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1}
-.logo i{width:7px;height:7px;border-radius:50%;background:var(--red);transform:translateY(-2px)}
+.logo i{width:7px;height:7px;border-radius:50%;background:var(--red);transform:translateY(4px)}
 .links{flex:1;min-width:0;height:60px;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;column-gap:28px}
 .links a{height:60px;display:flex;align-items:center;font-size:14px;text-decoration:none}
 .tools{flex:none;display:flex;align-items:center;gap:10px}
