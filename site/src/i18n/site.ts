@@ -48,7 +48,7 @@ const zh = {
         lines: [
           [ '技术方案（plan.md）', '架构边界、FormKit 样板与读时兼容契约（独立审阅通过）' ],
           [ '测试方案（test-plan.md）', '按模块编排 18 条分层用例与旧导出回归范围（兼容测试平台）' ],
-          [ '下游 task.md', 'T1–2 基建连续自动推进 · T3 档案页设人工验收并引用 TC-xx' ]
+          [ '下游 task.md', 'T1–2 基建免单审自动推进 · T3 档案页设双审与人工验收并引用 TC-xx' ]
         ],
         cardMode: 'pair' as 'choice' | 'pair',
         cardHead: '两份方案批准 · 同会话拆出 task.md',
@@ -171,7 +171,7 @@ const zh = {
     '精炼的技术方案',
     '方案附件与长字段表',
     '测试方案与分层用例（TC-xx）',
-    '合并方案后的任务、引用用例与验收节点',
+    '合并方案后的任务、引用用例、审阅与验收节点',
     '任务实测证据与最终验证报告 test-report.md',
     '技术方案、测试方案与代码独立审阅报告',
     '按系统域组织的知识库 Wiki',
@@ -242,7 +242,7 @@ const zh = {
         [ '', '按模块编排 18 条分层用例 + 旧导出回归范围（独立审阅通过）' ],
         [ '', '' ],
         [ 'r', '✓ 两份方案批准定稿 → 同会话拆出任务清单 task.md' ],
-        [ '', 'T1–T2 基建连续自动推进 · T3 档案页设人工验收并引用 TC-01..06' ]
+        [ '', 'T1–T2 基建免单审自动推进 · T3 档案页设双审与人工验收并引用 TC-01..06' ]
       ]
     },
     {
@@ -365,7 +365,7 @@ const en: typeof zh = {
         lines: [
           [ 'technical (plan.md)', 'boundaries, FormKit exemplar & read-compat contract — review passed' ],
           [ 'test (test-plan.md)', '18 layered cases by module + legacy export regression — platform-ready' ],
-          [ 'joint task.md', 'T1–2 infra run headless · T3 sets human walkthrough with TC refs' ]
+          [ 'joint task.md', 'T1–2 infra skip per-task review · T3 sets review & UAT gate with TC refs' ]
         ],
         cardMode: 'pair' as 'choice' | 'pair',
         cardHead: 'DUAL PLANS APPROVED · SPLIT TASK.MD',
@@ -488,7 +488,7 @@ const en: typeof zh = {
     'lean technical plan',
     'plan attachments & large tables',
     'gray-box test matrix & regression scope',
-    'joint tasks, mounted TCs & walkthrough gates',
+    'joint tasks, mounted TCs, review & UAT gates',
     'task logs, screenshots & test-report.md',
     'plan, test-plan & code review reports',
     'domain-organized project Wiki',
@@ -559,7 +559,7 @@ const en: typeof zh = {
         [ '', '18 layered TC-xx cases by module (UT/IT/E2E) + legacy export regression (0 P0)' ],
         [ '', '' ],
         [ 'r', '✓ Dual plans approved (v1.0) → split joint downstream task.md immediately' ],
-        [ '', 'T1–T2 infra run headless · T3 profile page sets walkthrough gate + TC-01..06' ]
+        [ '', 'T1–T2 infra skip per-task review · T3 profile page sets review & UAT gate + TC-01..06' ]
       ]
     },
     {
